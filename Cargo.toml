@@ -1,0 +1,19 @@
+[package]
+name = "ipoh"
+version = "1.0.0"
+edition = "2024"
+authors = ["stefx"]
+license = "MIT"
+description = "イポー: a terminal app for habits, money, notes and kanban boards"
+
+[dependencies]
+csv = "1.4.0"
+jiff = "1.1"
+# crossterm comes from ratatui::crossterm, so the two versions always match.
+ratatui = { version = "0.30", features = ["serde"] }
+ratatui-textarea = "0.9.5"
+serde = { version = "1", features = ["derive"] }
+toml = "1.2"
+toml_edit = "0.25.22"
+unicode-segmentation = "1"
+unicode-width = "0.2"

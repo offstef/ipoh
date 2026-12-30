@@ -1,0 +1,61 @@
+# Copy to ~/.config/ipoh/config.toml. Every key is optional.
+# The values below are the defaults. Ipoh keeps data_dir and auto_sync there, and
+# moves the other settings to settings.toml in the data folder, so that they sync.
+
+# Your habits, money and notes, as text files in a private Git repo of their own.
+data_dir = "~/ipoh-data"
+
+# Sync with git when the app opens and closes. The s key on the sync screen
+# always works.
+auto_sync = false
+
+# The logo at the start.
+boot_screen = true
+
+# A note about each week that is over, in notes/reviews. This turns it off. Update
+# Ipoh on all your computers first, since older versions do not know it.
+# weekly_review = false
+
+# Shown before amounts.
+currency = "€"
+
+# Suggested when you add an entry. You can always type another one.
+categories = ["food", "transport", "rent", "bills", "leisure", "income"]
+
+# One block per habit, in the order they are shown. "ja" can be left out.
+# "goal = 3" means that three days a week are enough, so that rest days do not
+# end the streak. Without it, every day counts.
+# "name" is also written in the data files. Rename a habit on the settings screen,
+# which changes those too, or its history stays under the old name.
+[[habits]]
+name = "exercise"
+ja = "運動"
+
+[[habits]]
+name = "reading"
+ja = "読書"
+
+[[habits]]
+name = "meditation"
+ja = "瞑想"
+
+# The most you want to spend in a month, by category. For example:
+# [budgets]
+# food = 400
+# leisure = 80.50
+
+# Built-in palettes: orange, phosphor, neon, sakura, crimson, ice, mono, paper.
+# Any color written under [theme] replaces that one of the palette:
+# accent = "#FF8000"
+# background = "#000000"
+# text = "#FFFFFF"
+# muted = "#999999"
+# border = "#555555"
+# empty = "#1F1F1F"
+#
+# Your own palettes have a name and the same six colors, and then
+# palette = "ember" uses this one:
+# [palettes.ember]
+# accent = "#FF5500"
+[theme]
+palette = "orange"

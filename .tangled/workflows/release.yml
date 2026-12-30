@@ -1,0 +1,49 @@
+# Releases Ipoh when a push to main changes the app: runs the tests, builds the
+# programs, tags the commit with the next version and attaches the files to it.
+# GitHub does the same with .github/workflows/release.yml.
+# Tangled's machines run Linux, so the Mac program is cross-compiled with zig.
+#
+# Tangled stops a workflow after 15 minutes. So Linux and Mac are built apart, and
+# compiled libraries are kept for the next run, also when a run is stopped.
+workflows:
+  release-linux:
+    when:
+      - event: push
+        branch: main
+        paths: ["src/**", "Cargo.toml", "Cargo.lock", "config.example.toml"]
+      # Started by hand, for a release that failed.
+      - event: manual
+    engine: microvm
+    image: nixos
+    dependencies: [bash, coreutils, curl, gcc, git, gnugrep, gnused, gnutar, gzip, rustup, cargo-zigbuild, zstd]
+    cache:
+      - key: target-linux
+        hash: ["Cargo.lock"]
+        paths: ["target"]
+        when: always
+    steps:
+      - name: build
+        command: bash scripts/build-release.sh x86_64-unknown-linux-musl aarch64-unknown-linux-musl
+      - name: upload
+        command: bash scripts/upload-release.sh
+
+  release-mac:
+    when:
+      - event: push
+        branch: main
+        paths: ["src/**", "Cargo.toml", "Cargo.lock", "config.example.toml"]
+      # Started by hand, for a release that failed.
+      - event: manual
+    engine: microvm
+    image: nixos
+    dependencies: [bash, coreutils, curl, gcc, git, gnugrep, gnused, gnutar, gzip, rustup, cargo-zigbuild, zstd]
+    cache:
+      - key: target-mac
+        hash: ["Cargo.lock"]
+        paths: ["target"]
+        when: always
+    steps:
+      - name: build
+        command: bash scripts/build-release.sh aarch64-apple-darwin
+      - name: upload
+        command: bash scripts/upload-release.sh
